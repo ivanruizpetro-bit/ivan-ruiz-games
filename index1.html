@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iván Ruiz | Games Portal</title>
+    <style>
+        body { background: #0f0f0f; color: white; font-family: 'Arial', sans-serif; margin: 0; text-align: center; }
+        header { background: #1a1a1a; padding: 20px; border-bottom: 4px solid #00f2ff; font-size: 28px; font-weight: bold; color: #00f2ff; }
+        
+        /* La cuadrícula de selección */
+        .friv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .game-card {
+            background: #222;
+            border-radius: 12px;
+            padding: 15px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.3s;
+        }
+
+        .game-card:hover {
+            border-color: #00f2ff;
+            transform: scale(1.05);
+            background: #2a2a2a;
+        }
+
+        .icon { font-size: 40px; }
+
+        /* Pantalla donde se juega */
+        #screen {
+            width: 90%;
+            max-width: 800px;
+            height: 400px;
+            background: #000;
+            margin: 20px auto;
+            border: 5px solid #333;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<header>IVAN RUIZ - SELECCIONA TU JUEGO</header>
+
+<div class="friv-grid">
+    <div class="game-card" onclick="loadGame('aim')">
+        <div class="icon">??</div>
+        <h3>Aim Trainer</h3>
+        <p>Estilo Blood Strike</p>
+    </div>
+
+    <div class="game-card" onclick="loadGame('clicker')">
+        <div class="icon">??</div>
+        <h3>Business Clicker</h3>
+        <p>Genera dinero virtual</p>
+    </div>
+
+    <div class="game-card" onclick="alert('Juego en desarrollo...')">
+        <div class="icon">???</div>
+        <h3>Carreras Pro</h3>
+        <p>Próximamente</p>
+    </div>
+</div>
+
+<h2 id="game-title">Selecciona un juego arriba ??</h2>
+<div id="screen">
+    <h3 style="color: #555;">La pantalla está apagada. <br> Haz clic en un icono para empezar.</h3>
+</div>
+
+<script>
+    function loadGame(gameType) {
+        const screen = document.getElementById('screen');
+        const title = document.getElementById('game-title');
+
+        if (gameType === 'aim') {
+            title.innerText = "Jugando: Aim Trainer";
+            screen.innerHTML = `
+                <div id="target" onclick="hit()" style="width:40px; height:40px; background:red; border-radius:50%; position:absolute; cursor:crosshair;"></div>
+                <p style="position:absolute; top:10px; left:10px;">Puntos: <span id="pts">0</span></p>
+            `;
+            moveTarget();
+        } 
+        
+        else if (gameType === 'clicker') {
+            title.innerText = "Jugando: Business Clicker";
+            screen.innerHTML = `
+                <div style="text-align:center;">
+                    <div onclick="addMoney()" style="font-size:80px; cursor:pointer; filter:drop-shadow(0 0 10px gold);">??</div>
+                    <h3>Balance: $<span id="money">0</span></h3>
+                    <p>¡Haz clic en el billete para ganar dinero!</p>
+                </div>
+            `;
+        }
+    }
+
+    // Lógica del Aim Trainer
+    let p = 0;
+    function moveTarget() {
+        const t = document.getElementById('target');
+        if(!t) return;
+        t.style.left = Math.random() * 90 + "%";
+        t.style.top = Math.random() * 80 + "%";
+    }
+    function hit() {
+        p++;
+        document.getElementById('pts').innerText = p;
+        moveTarget();
+    }
+
+    // Lógica del Clicker
+    let m = 0;
+    function addMoney() {
+        m += 100;
+        document.getElementById('money').innerText = m;
+    }
+</script>
+
+</body>
+</html>
